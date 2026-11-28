@@ -3,14 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Sparkles, ArrowLeft, Tv, Heart, Camera } from 'lucide-react';
+import { Sparkles, ArrowLeft, Tv, Heart, Camera, Clock } from 'lucide-react';
 import PhotoboothStudio from '@/components/Photobooth/PhotoboothStudio';
 import { useLanguage, LanguageToggle } from '@/lib/i18n';
 import { EVENT_CONFIG } from '@/config/eventConfig';
+import { useEventExpiry, formatExpiryDate } from '@/lib/expiry';
 
 export default function PhotoboothPage() {
   const router = useRouter();
   const { language, t } = useLanguage();
+  const expiry = useEventExpiry();
 
   const eventDetails = {
     miniTitle: EVENT_CONFIG.photobooth?.tagline || t.miniTitle,
@@ -69,12 +71,45 @@ export default function PhotoboothPage() {
 
       {/* Main Container */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-8 border border-warm-200 shadow-soft">
-          <PhotoboothStudio
-            eventInfo={eventDetails}
-            onAttachToGuestbook={handleAttachToGuestbook}
-          />
-        </div>
+        {!expiry.isUploadAllowed ? (
+          <div className="max-w-lg mx-auto bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-champagne-200 shadow-soft text-center flex flex-col items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-champagne-100 border border-champagne-300 flex items-center justify-center text-champagne-700">
+              <Clock className="w-7 h-7" />
+            </div>
+            <h2 className="font-serif text-2xl font-bold text-warm-900">
+              {language === 'ms'
+                ? 'Sesi Photobooth Telah Ditutup'
+                : 'Photobooth Submissions Closed'}
+            </h2>
+            <p className="text-xs sm:text-sm text-warm-600 leading-relaxed">
+              {language === 'ms'
+                ? `Tempoh muat naik foto baharu telah tamat. Anda masih boleh melihat koleksi foto & ucapan tetamu di Live Wall${
+                    expiry.viewClosesAt
+                      ? ` sehingga ${formatExpiryDate(expiry.viewClosesAt, 'ms')}`
+                      : ''
+                  }.`
+                : `New photobooth uploads have closed, while all captured memories remain available on the Live Wall${
+                    expiry.viewClosesAt
+                      ? ` until ${formatExpiryDate(expiry.viewClosesAt, 'en')}`
+                      : ''
+                  }.`}
+            </p>
+            <Link
+              href="/wall"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne-600 hover:bg-champagne-700 text-white font-semibold text-xs shadow-champagne transition"
+            >
+              <Tv className="w-4 h-4" />
+              <span>{language === 'ms' ? 'Buka Live Wall' : 'Watch Live Wall'}</span>
+            </Link>
+          </div>
+        ) : (
+          <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-8 border border-warm-200 shadow-soft">
+            <PhotoboothStudio
+              eventInfo={eventDetails}
+              onAttachToGuestbook={handleAttachToGuestbook}
+            />
+          </div>
+        )}
       </main>
     </div>
   );

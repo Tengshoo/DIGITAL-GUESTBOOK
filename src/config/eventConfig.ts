@@ -113,4 +113,14 @@ export const EVENT_CONFIG = {
   // 11. Photo Upload Limit (Total allowed across Gallery, Selfie & Photobooth)
   // Set to 500 or any custom number. Change anytime!
   photoUploadLimit: 5000,
+
+  // 12. Two-Stage Event Link Expiry
+  // Stage 1 (uploadOpenDays): Closes new photo/selfie/photobooth/wish uploads, keeps Live Wall & Admin open.
+  // Stage 2 (viewOpenDays): Closes the entire public guestbook & Live Wall after 60 days.
+  expiry: {
+    enabled: true,
+    eventDateISO: '2026-12-26', // YYYY-MM-DD (counts from 23:59 MYT on event day)
+    uploadOpenDays: 30,         // Close new guest uploads 30 days after event
+    viewOpenDays: 60,           // Close entire public link 60 days after event
+  },
 };

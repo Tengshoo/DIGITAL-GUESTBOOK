@@ -3,6 +3,7 @@ import './globals.css';
 import { LanguageProvider } from '@/lib/i18n';
 import { EVENT_CONFIG } from '@/config/eventConfig';
 import { getAssetPath } from '@/lib/assets';
+import ExpiryGate from '@/components/ExpiryGate';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -57,7 +58,9 @@ export default function RootLayout({
         {heroAvatar && <link rel="preload" as="image" href={heroAvatar} />}
       </head>
       <body className="min-h-screen min-h-[100dvh] text-warm-900 selection:bg-rose-200 selection:text-rose-900 antialiased font-sans">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <ExpiryGate>{children}</ExpiryGate>
+        </LanguageProvider>
       </body>
     </html>
   );
