@@ -19,6 +19,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  ArrowLeft,
+  Tv,
 } from 'lucide-react';
 import AudioPlayer from '@/components/AudioPlayer';
 import Link from 'next/link';
@@ -326,89 +328,114 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* Top Header & Quick Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold flex items-center gap-1">
-              <CheckCircle className="w-3 h-3 text-emerald-600" />
-              <span>
-                {language === 'ms' ? 'Tuan Rumah Disahkan' : 'Host Authenticated'}
-              </span>
+      {/* Top Header & Clean Grouped Toolbar */}
+      <div className="flex flex-col gap-4 mb-6">
+        {/* Top Utility Row: Auth Status on Left, Language + Lock on Right */}
+        <div className="flex items-center justify-between gap-3">
+          <span className="px-2.5 py-1 rounded-full bg-emerald-100/90 border border-emerald-200/80 text-emerald-800 text-[11px] font-semibold inline-flex items-center gap-1.5">
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+            <span>
+              {language === 'ms' ? 'Tuan Rumah Disahkan' : 'Host Authenticated'}
             </span>
+          </span>
+
+          <div className="flex items-center gap-2">
+            <LanguageToggle lightMode />
+            <button
+              onClick={handleLogout}
+              className="h-7 px-3 rounded-full bg-warm-200/70 hover:bg-rose-100 border border-warm-300/60 hover:border-rose-200 text-warm-700 hover:text-rose-800 text-[11px] font-semibold inline-flex items-center gap-1.5 transition"
+            >
+              <Lock className="w-3 h-3" />
+              <span>{language === 'ms' ? 'Kunci' : 'Lock'}</span>
+            </button>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-warm-900 mt-1">
-            {language === 'ms' ? 'Moderasi Buku Tetamu' : 'Guestbook Moderation'}
-          </h1>
-          <p className="text-xs sm:text-sm text-warm-600">
-            {language === 'ms'
-              ? 'Semak kiriman tetamu, urus paparan skrin Live Wall, dan simpan salinan memori majlis.'
-              : 'Review guest submissions, curate the live projector feed, and backup celebration notes.'}
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <LanguageToggle lightMode />
-
-          <button
-            onClick={() => fetchAdminEntries(pin)}
-            disabled={isLoading}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-warm-50 border border-warm-200 text-warm-700 text-xs font-medium transition shadow-sm"
-          >
-            <RefreshCw
-              className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-champagne-600' : ''}`}
-            />
-            <span>{language === 'ms' ? 'Segar Semula' : 'Refresh'}</span>
-          </button>
-
-          {/* Export Dropdown / Buttons */}
-          <div className="flex flex-wrap items-center gap-1">
-            {getGoogleDriveFolderUrl() && (
-              <a
-                href={getGoogleDriveFolderUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-semibold transition shadow-sm"
-                title={language === 'ms' ? 'Buka Folder Google Drive' : 'Open Google Drive Folder'}
-              >
-                <FolderOpen className="w-3.5 h-3.5 text-blue-600" />
-                <span>{language === 'ms' ? 'Folder GDrive' : 'GDrive Folder'}</span>
-              </a>
-            )}
-            <button
-              onClick={exportAsCsv}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-champagne-100/80 hover:bg-champagne-200/80 text-champagne-900 border border-champagne-300/80 text-xs font-medium transition shadow-sm"
-            >
-              <Download className="w-3.5 h-3.5 text-champagne-700" />
-              <span>{language === 'ms' ? 'Eksport CSV' : 'Export CSV'}</span>
-            </button>
-            <button
-              onClick={exportAsJson}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-champagne-50 hover:bg-champagne-100 text-champagne-800 border border-champagne-200 text-xs font-medium transition shadow-sm"
-            >
-              <Download className="w-3.5 h-3.5 text-champagne-600" />
-              <span>{language === 'ms' ? 'Sandaran JSON' : 'JSON Backup'}</span>
-            </button>
+        {/* Title & Unified Action Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-warm-900">
+              {language === 'ms' ? 'Moderasi Buku Tetamu' : 'Guestbook Moderation'}
+            </h1>
+            <p className="text-xs sm:text-sm text-warm-600 mt-0.5">
+              {language === 'ms'
+                ? 'Semak kiriman tetamu, urus paparan skrin Live Wall, dan simpan salinan memori majlis.'
+                : 'Review guest submissions, curate the live projector feed, and backup celebration notes.'}
+            </p>
           </div>
 
-          <Link
-            href="/"
-            className="px-3 py-2 rounded-xl bg-white hover:bg-warm-50 border border-warm-200 text-warm-700 text-xs font-medium transition shadow-sm"
-          >
-            {language === 'ms' ? '← Laman Utama' : '← Front Page'}
-          </Link>
-          <Link
-            href="/wall"
-            className="px-3 py-2 rounded-xl bg-champagne-50 hover:bg-champagne-100 border border-champagne-200 text-champagne-800 text-xs font-medium transition shadow-sm"
-          >
-            Live Wall
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="px-3.5 py-2 rounded-xl bg-warm-200/60 hover:bg-rose-100 text-warm-700 hover:text-rose-800 text-xs font-medium transition"
-          >
-            {language === 'ms' ? 'Kunci' : 'Lock'}
-          </button>
+          {/* Segmented Toolbar Card */}
+          <div className="bg-white/90 backdrop-blur-sm border border-warm-200/90 rounded-2xl p-1.5 shadow-soft flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+            {/* Group 1: Navigation & Sync */}
+            <div className="grid grid-cols-3 sm:flex items-center gap-1.5">
+              <Link
+                href="/"
+                className="h-9 px-3 rounded-xl bg-warm-50/80 hover:bg-warm-100 border border-warm-200/80 text-warm-800 text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-warm-500 shrink-0" />
+                <span className="truncate">{language === 'ms' ? 'Utama' : 'Front Page'}</span>
+              </Link>
+
+              <Link
+                href="/wall"
+                className="h-9 px-3 rounded-xl bg-warm-50/80 hover:bg-warm-100 border border-warm-200/80 text-warm-800 text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <Tv className="w-3.5 h-3.5 text-champagne-600 shrink-0" />
+                <span className="truncate">Live Wall</span>
+              </Link>
+
+              <button
+                onClick={() => fetchAdminEntries(pin)}
+                disabled={isLoading}
+                className="h-9 px-3 rounded-xl bg-warm-50/80 hover:bg-warm-100 border border-warm-200/80 text-warm-800 text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    isLoading ? 'animate-spin text-champagne-600' : 'text-warm-500'
+                  }`}
+                />
+                <span className="truncate">{language === 'ms' ? 'Segar' : 'Refresh'}</span>
+              </button>
+            </div>
+
+            <div className="hidden sm:block w-px h-5 bg-warm-200 mx-0.5" />
+
+            {/* Group 2: Exports & Cloud Storage */}
+            <div
+              className={`grid ${
+                getGoogleDriveFolderUrl() ? 'grid-cols-3' : 'grid-cols-2'
+              } sm:flex items-center gap-1.5`}
+            >
+              {getGoogleDriveFolderUrl() && (
+                <a
+                  href={getGoogleDriveFolderUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-9 px-3 rounded-xl bg-champagne-600 hover:bg-champagne-700 text-white text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  title={language === 'ms' ? 'Buka Folder Google Drive' : 'Open Google Drive Folder'}
+                >
+                  <FolderOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">GDrive</span>
+                </a>
+              )}
+
+              <button
+                onClick={exportAsCsv}
+                className="h-9 px-3 rounded-xl bg-champagne-50 hover:bg-champagne-100 border border-champagne-200 text-champagne-900 text-xs font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5 text-champagne-700 shrink-0" />
+                <span className="truncate">CSV</span>
+              </button>
+
+              <button
+                onClick={exportAsJson}
+                className="h-9 px-3 rounded-xl bg-champagne-50 hover:bg-champagne-100 border border-champagne-200 text-champagne-900 text-xs font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5 text-champagne-700 shrink-0" />
+                <span className="truncate">JSON</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
