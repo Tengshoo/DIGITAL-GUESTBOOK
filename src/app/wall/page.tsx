@@ -447,15 +447,13 @@ export default function WallModePage() {
             </span>
           </Link>
 
-          <div className="hidden sm:flex w-10 h-10 shrink-0 rounded-full bg-champagne-500/20 border border-champagne-400/40 items-center justify-center text-champagne-300 shadow-champagne">
-            <Heart className="w-5 h-5 fill-rose-500/40 text-rose-300" />
+          <div className="flex w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-champagne-500/20 border border-champagne-400/40 items-center justify-center text-champagne-300 shadow-champagne">
+            <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-rose-500/40 text-rose-300" />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="font-serif text-base sm:text-2xl font-bold tracking-wide text-champagne-100 flex items-center gap-1.5 sm:gap-2 leading-tight">
+            <h1 className="font-serif text-lg sm:text-2xl font-bold tracking-wide text-champagne-100 flex items-center gap-1.5 sm:gap-2 leading-tight">
               <span className="truncate">
-                {language === 'ms'
-                  ? 'Majlis Pertunangan Ismasari & Atif'
-                  : 'The Engagement of Ismasari & Atif'}
+                {language === 'ms' ? 'Lorong Kenangan' : 'The Memory Lane'}
               </span>
               <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-400 animate-ping inline-block" />
             </h1>
