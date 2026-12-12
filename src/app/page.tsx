@@ -505,27 +505,29 @@ export default function GuestbookPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/80" />
       </div>
 
-      {/* 2. Top Event Navigation Bar */}
-      <header className="relative z-10 w-full max-w-lg mx-auto safe-pt px-4 flex items-center justify-between">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/40 sm:bg-white/15 backdrop-blur-xs sm:backdrop-blur-md border border-white/20 text-champagne-200 text-xs font-semibold tracking-wide shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-champagne-300" />
-          <span>{eventDetails.hashtag}</span>
-        </div>
+      {/* 2. Top Event Navigation Bar (Fixed / Static at Top During Scroll) */}
+      <header className="fixed top-0 inset-x-0 z-30 w-full bg-gradient-to-b from-black/60 via-black/25 to-transparent pointer-events-none">
+        <div className="w-full max-w-lg mx-auto safe-pt pb-3 px-4 flex items-center justify-between pointer-events-auto">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/50 sm:bg-black/35 backdrop-blur-md border border-white/20 text-champagne-200 text-xs font-semibold tracking-wide shadow-md">
+            <Sparkles className="w-3.5 h-3.5 text-champagne-300" />
+            <span>{eventDetails.hashtag}</span>
+          </div>
 
-        <div className="flex items-center gap-2">
-          <LanguageToggle />
-          <Link
-            href="/wall"
-            className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-xs sm:backdrop-blur-md border border-white/20 text-xs text-warm-200 transition-colors shadow-xs active:scale-95"
-          >
-            <Tv className="w-3.5 h-3.5 text-champagne-400" />
-            <span>{t.liveWall}</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageToggle />
+            <Link
+              href="/wall"
+              className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/20 text-xs text-warm-200 transition-colors shadow-md active:scale-95"
+            >
+              <Tv className="w-3.5 h-3.5 text-champagne-400" />
+              <span>{t.liveWall}</span>
+            </Link>
+          </div>
         </div>
       </header>
 
       {/* 3. Main Centered Cover Content */}
-      <main className="relative z-10 w-full max-w-md mx-auto px-5 py-8 my-auto flex flex-col items-center text-center animate-fade-in gpu-layer">
+      <main className="relative z-10 w-full max-w-md mx-auto px-5 pt-[calc(4.5rem+env(safe-area-inset-top,0px))] pb-8 my-auto flex flex-col items-center text-center animate-fade-in gpu-layer">
         {/* Couple Circular Avatar */}
         <div className="relative mb-5 group">
           <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] ring-4 ring-champagne-400/40 transition-transform duration-300 group-hover:scale-105 bg-warm-200 gpu-layer">
