@@ -78,7 +78,7 @@ export const EVENT_CONFIG = {
   // 7. Cover Photos (Save new photos in /public/assets/img/ folder)
   images: {
     // Couple portrait avatar (circular photo on front page cover)
-    avatar: '/assets/img/Atif-Isma-Welcome.webp',
+    avatar: '/assets/img/Atif-Isma-Welcome.webp?v=2',
     // Background venue image (full-bleed cinematic cover photo)
     background: '/assets/img/arman-farah-venue.webp',
   },
