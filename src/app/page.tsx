@@ -569,7 +569,7 @@ export default function GuestbookPage() {
 
         {/* Welcoming Message */}
         <p className="font-serif italic text-base sm:text-lg text-warm-200/95 leading-relaxed max-w-sm mb-8 drop-shadow">
-          &ldquo;{eventDetails.welcomeMessage}&rdquo;
+          {eventDetails.welcomeMessage}
         </p>
 
         {/* 4. Guest Entry Box */}

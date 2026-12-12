@@ -35,8 +35,8 @@ export const EVENT_CONFIG = {
 
   // 5b. Cover Welcome Quote (Displayed on the main landing page)
   welcomeMessage: {
-    en: "Thank you for being part of our special day! Leave us a little wish and share the pictures you've captured today. We'd love to keep these little moments close and look back on them someday. So happy to have you as part of our memories. 🤍",
-    ms: 'Terima kasih kerana menjadi sebahagian daripada hari istimewa kami! Tinggalkan sedikit ucapan dan kongsikan gambar-gambar yang telah anda rakamkan hari ini. Kami ingin menyimpan setiap detik kecil ini sebagai kenangan untuk dikenang suatu hari nanti. Kami sangat gembira kerana anda turut menjadi sebahagian daripada kenangan indah kami. 🤍',
+    en: "Thank you for being part of our special day! Leave us a little wish and share the pictures you've captured today. We'd love to keep these little moments close and look back on them someday. So happy to have you as part of our memories.",
+    ms: 'Terima kasih kerana menjadi sebahagian daripada hari istimewa kami! Tinggalkan sedikit ucapan dan kongsikan gambar-gambar yang telah anda rakamkan hari ini. Kami ingin menyimpan setiap detik kecil ini sebagai kenangan untuk dikenang suatu hari nanti. Kami sangat gembira kerana anda turut menjadi sebahagian daripada kenangan indah kami.',
   },
 
   // 6. Photobooth Studio Strip Customization
