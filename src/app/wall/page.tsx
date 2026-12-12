@@ -715,10 +715,6 @@ export default function WallModePage() {
                         {formatTimestamp(activeEntry.created_at)}
                       </span>
                     </div>
-
-                    <div className="w-10 h-10 rounded-full bg-champagne-100/80 border border-champagne-300 flex items-center justify-center text-champagne-700 shadow-sm">
-                      <Heart className="w-5 h-5 text-rose-500 fill-rose-500/20" />
-                    </div>
                   </div>
                 </div>
               </div>
