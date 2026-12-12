@@ -79,6 +79,14 @@ img, .no-callout {
   overscroll-behavior: contain;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Lightweight GPU layer hint without permanent heavy will-change VRAM allocation */
 .gpu-layer {
   transform: translateZ(0);

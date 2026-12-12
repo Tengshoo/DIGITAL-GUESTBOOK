@@ -268,9 +268,35 @@ export default function WallModePage() {
 
   useEffect(() => {
     setActivePhotoSubIndex(0);
+    userPhotoTouchUntilRef.current = 0;
+    if (photoCarouselRef.current) {
+      photoCarouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
     remainingMsRef.current = currentSlideDuration;
     slideStartRef.current = Date.now();
   }, [currentIndex, activeEntry?.id, currentSlideDuration]);
+
+  const photoCarouselRef = useRef<HTMLDivElement | null>(null);
+  const isProgrammaticPhotoScrollRef = useRef(false);
+  const userPhotoTouchUntilRef = useRef<number>(0);
+
+  const scrollToPhotoIndex = useCallback((nextIdx: number, userInitiated = false) => {
+    if (userInitiated) {
+      userPhotoTouchUntilRef.current = Date.now() + 8000;
+    }
+    setActivePhotoSubIndex(nextIdx);
+    const el = photoCarouselRef.current;
+    if (el && el.clientWidth > 0) {
+      isProgrammaticPhotoScrollRef.current = true;
+      el.scrollTo({
+        left: nextIdx * el.clientWidth,
+        behavior: 'smooth',
+      });
+      setTimeout(() => {
+        isProgrammaticPhotoScrollRef.current = false;
+      }, 420);
+    }
+  }, []);
 
   // Pre-decode the NEXT slide's lead photo in the background so slide transitions are 0ms instant
   useEffect(() => {
@@ -284,12 +310,27 @@ export default function WallModePage() {
     }
   }, [currentIndex, entries, isGridView]);
 
-  // Auto-cycle sub-photos inside a multi-photo Polaroid card
+  // Auto-cycle sub-photos inside a multi-photo card (pauses temporarily while user swipes manually)
   useEffect(() => {
     if (isPaused || isGridView || activeEntryPhotos.length <= 1) return;
     const subTimer = setInterval(() => {
-      setActivePhotoSubIndex((prev) => (prev + 1) % activeEntryPhotos.length);
-    }, 2400);
+      if (Date.now() < userPhotoTouchUntilRef.current) return;
+      setActivePhotoSubIndex((prev) => {
+        const nextIdx = (prev + 1) % activeEntryPhotos.length;
+        const el = photoCarouselRef.current;
+        if (el && el.clientWidth > 0) {
+          isProgrammaticPhotoScrollRef.current = true;
+          el.scrollTo({
+            left: nextIdx * el.clientWidth,
+            behavior: 'smooth',
+          });
+          setTimeout(() => {
+            isProgrammaticPhotoScrollRef.current = false;
+          }, 420);
+        }
+        return nextIdx;
+      });
+    }, 2800);
     return () => clearInterval(subTimer);
   }, [isPaused, isGridView, activeEntryPhotos.length, currentIndex]);
 
@@ -563,18 +604,29 @@ export default function WallModePage() {
                   >
                     <div>
                       {entryPhotos.length > 0 && (
-                        <div className="relative mb-2.5 sm:mb-4 rounded-lg sm:rounded-xl overflow-hidden bg-warm-100/70 border border-warm-200/80 max-h-44 sm:max-h-72 w-full flex items-center justify-center">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={entryPhotos[0]}
-                            alt={`Photo from ${entry.name}`}
-                            className="max-h-44 sm:max-h-72 w-auto max-w-full object-contain rounded-lg"
-                            loading="lazy"
-                            decoding="async"
-                          />
+                        <div className="relative mb-2.5 sm:mb-4 rounded-lg sm:rounded-xl overflow-hidden bg-warm-100/70 border border-warm-200/80 max-h-44 sm:max-h-72 w-full">
+                          <div className="flex w-full overflow-x-auto no-scrollbar snap-x snap-mandatory touch-pan-x overscroll-x-contain">
+                            {entryPhotos.map((photoSrc, pIdx) => (
+                              <div
+                                key={pIdx}
+                                className="w-full shrink-0 snap-center flex items-center justify-center max-h-44 sm:max-h-72"
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={photoSrc}
+                                  alt={`Photo ${pIdx + 1} from ${entry.name}`}
+                                  className="max-h-44 sm:max-h-72 w-auto max-w-full object-contain rounded-lg"
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                              </div>
+                            ))}
+                          </div>
                           {entryPhotos.length > 1 && (
-                            <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold backdrop-blur-sm">
-                              +{entryPhotos.length - 1} {language === 'ms' ? 'foto' : 'photos'}
+                            <span className="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-white text-[10px] font-semibold backdrop-blur-sm">
+                              {language === 'ms'
+                                ? `Leret • ${entryPhotos.length} foto`
+                                : `Swipe • ${entryPhotos.length} photos`}
                             </span>
                           )}
                         </div>
@@ -642,22 +694,96 @@ export default function WallModePage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center pt-0.5 sm:pt-2">
                 {activeEntryPhotos.length > 0 ? (
-                  <div className="lg:col-span-5 flex flex-col items-center">
-                    <div className="relative inline-flex items-center justify-center rounded-xl sm:rounded-2xl overflow-hidden shadow-md">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={activeEntryPhotos[activePhotoSubIndex] || activeEntryPhotos[0]}
-                        alt={`Memory captured by ${activeEntry.name}`}
-                        className="max-h-[34dvh] sm:max-h-[42dvh] lg:max-h-[450px] w-auto max-w-full object-contain rounded-xl sm:rounded-2xl transition-opacity duration-200"
-                        decoding="async"
-                      />
-
-                      {activeEntryPhotos.length > 1 && (
-                        <div className="absolute top-2 right-2 px-2 sm:px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-mono font-semibold">
-                          {activePhotoSubIndex + 1} / {activeEntryPhotos.length}
+                  <div className="lg:col-span-5 flex flex-col items-center w-full min-w-0">
+                    {activeEntryPhotos.length === 1 ? (
+                      <div className="relative inline-flex items-center justify-center rounded-xl sm:rounded-2xl overflow-hidden shadow-md">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={activeEntryPhotos[0]}
+                          alt={`Memory captured by ${activeEntry.name}`}
+                          className="max-h-[34dvh] sm:max-h-[42dvh] lg:max-h-[450px] w-auto max-w-full object-contain rounded-xl sm:rounded-2xl"
+                          decoding="async"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative w-full flex items-center justify-center">
+                        {/* Horizontal Scroll-Snap Photo Track (Swipe / Scroll freely) */}
+                        <div
+                          ref={photoCarouselRef}
+                          onTouchStart={() => {
+                            userPhotoTouchUntilRef.current = Date.now() + 8000;
+                          }}
+                          onPointerDown={() => {
+                            userPhotoTouchUntilRef.current = Date.now() + 8000;
+                          }}
+                          onWheel={() => {
+                            userPhotoTouchUntilRef.current = Date.now() + 8000;
+                          }}
+                          onScroll={(e) => {
+                            if (isProgrammaticPhotoScrollRef.current) return;
+                            const el = e.currentTarget;
+                            if (el.clientWidth <= 0) return;
+                            const idx = Math.min(
+                              activeEntryPhotos.length - 1,
+                              Math.max(0, Math.round(el.scrollLeft / el.clientWidth))
+                            );
+                            if (idx !== activePhotoSubIndex) {
+                              setActivePhotoSubIndex(idx);
+                            }
+                          }}
+                          className="flex w-full overflow-x-auto no-scrollbar snap-x snap-mandatory touch-pan-x overscroll-x-contain"
+                        >
+                          {activeEntryPhotos.map((photoSrc, idx) => (
+                            <div
+                              key={idx}
+                              className="w-full shrink-0 snap-center flex items-center justify-center px-1"
+                            >
+                              <div className="relative inline-flex items-center justify-center rounded-xl sm:rounded-2xl overflow-hidden shadow-md">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={photoSrc}
+                                  alt={`Memory ${idx + 1} captured by ${activeEntry.name}`}
+                                  className="max-h-[34dvh] sm:max-h-[42dvh] lg:max-h-[450px] w-auto max-w-full object-contain rounded-xl sm:rounded-2xl select-none"
+                                  decoding="async"
+                                />
+                                <div className="pointer-events-none absolute top-2 right-2 px-2 sm:px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-mono font-semibold">
+                                  {idx + 1} / {activeEntryPhotos.length}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      )}
-                    </div>
+
+                        {/* Prev / Next Photo Arrows */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            scrollToPhotoIndex(
+                              (activePhotoSubIndex - 1 + activeEntryPhotos.length) %
+                                activeEntryPhotos.length,
+                              true
+                            )
+                          }
+                          aria-label="Previous photo"
+                          className="absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            scrollToPhotoIndex(
+                              (activePhotoSubIndex + 1) % activeEntryPhotos.length,
+                              true
+                            )
+                          }
+                          aria-label="Next photo"
+                          className="absolute right-0 sm:right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
 
                     {activeEntryPhotos.length > 1 && (
                       <div className="flex items-center justify-center gap-1.5 pt-2">
@@ -665,7 +791,7 @@ export default function WallModePage() {
                           <button
                             key={idx}
                             type="button"
-                            onClick={() => setActivePhotoSubIndex(idx)}
+                            onClick={() => scrollToPhotoIndex(idx, true)}
                             aria-label={`View photo ${idx + 1}`}
                             className={`h-1.5 rounded-full transition-all ${
                               idx === activePhotoSubIndex
