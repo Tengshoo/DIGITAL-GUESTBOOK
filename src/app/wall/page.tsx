@@ -409,12 +409,12 @@ export default function WallModePage() {
       </div>
 
       {/* Top Header Bar */}
-      <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 max-w-7xl mx-auto w-full pb-4">
-        <div className="flex items-center gap-3">
+      <header className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3.5 max-w-7xl mx-auto w-full pb-5">
+        <div className="flex items-center gap-3 w-full md:w-auto">
           <Link
             href="/"
             title={language === 'ms' ? 'Kembali ke Laman Utama' : 'Back to Home'}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-warm-900/80 hover:bg-champagne-600/90 border border-warm-700/80 hover:border-champagne-400 text-warm-200 hover:text-white text-xs font-medium transition shadow-md group"
+            className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-full bg-warm-900/80 hover:bg-champagne-600/90 border border-warm-700/80 hover:border-champagne-400 text-warm-200 hover:text-white text-xs font-medium transition shadow-md group"
           >
             <ArrowLeft className="w-4 h-4 text-champagne-300 group-hover:text-white group-hover:-translate-x-0.5 transition-transform" />
             <span className="hidden sm:inline">
@@ -422,17 +422,17 @@ export default function WallModePage() {
             </span>
           </Link>
 
-          <div className="w-10 h-10 rounded-full bg-champagne-500/20 border border-champagne-400/40 flex items-center justify-center text-champagne-300 shadow-champagne">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-champagne-500/20 border border-champagne-400/40 flex items-center justify-center text-champagne-300 shadow-champagne">
             <Heart className="w-5 h-5 fill-rose-500/40 text-rose-300" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-champagne-100 flex items-center gap-2">
               <span>
                 {language === 'ms'
                   ? 'Majlis Pertunangan Ismasari & Atif'
                   : 'The Engagement of Ismasari & Atif'}
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
+              <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-400 animate-ping inline-block" />
             </h1>
             <p className="text-xs text-warm-300/80 font-sans tracking-wider uppercase">
               {language === 'ms'
@@ -442,8 +442,8 @@ export default function WallModePage() {
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2 bg-warm-900/60 backdrop-blur-md p-1.5 rounded-full border border-warm-700/60 shadow-lg">
+        {/* Action Controls (Centered on mobile, right-aligned on desktop) */}
+        <div className="mx-auto md:mx-0 flex items-center gap-2 bg-warm-900/60 backdrop-blur-md p-1.5 rounded-full border border-warm-700/60 shadow-lg">
           <LanguageToggle />
 
           <button
