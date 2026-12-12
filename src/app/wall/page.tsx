@@ -643,49 +643,39 @@ export default function WallModePage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center pt-0.5 sm:pt-2">
                 {activeEntryPhotos.length > 0 ? (
                   <div className="lg:col-span-5 flex flex-col items-center">
-                    <div className="relative p-2 sm:p-3 bg-white rounded-xl sm:rounded-2xl shadow-polaroid border border-warm-200 rotate-[-1deg] sm:rotate-[-1.5deg] hover:rotate-0 transition-transform duration-500 max-w-[295px] sm:max-w-sm w-full">
-                      <div className="relative max-h-[30dvh] sm:max-h-[38dvh] lg:max-h-[440px] flex items-center justify-center rounded-lg sm:rounded-xl overflow-hidden bg-warm-100/60">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={activeEntryPhotos[activePhotoSubIndex] || activeEntryPhotos[0]}
-                          alt={`Memory captured by ${activeEntry.name}`}
-                          className="max-h-[30dvh] sm:max-h-[38dvh] lg:max-h-[440px] w-auto max-w-full object-contain rounded-lg transition-opacity duration-200"
-                          decoding="async"
-                        />
-
-                        {activeEntryPhotos.length > 1 && (
-                          <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 px-2 sm:px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-mono font-semibold">
-                            {activePhotoSubIndex + 1} / {activeEntryPhotos.length}
-                          </div>
-                        )}
-                      </div>
+                    <div className="relative inline-flex items-center justify-center rounded-xl sm:rounded-2xl overflow-hidden shadow-md">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={activeEntryPhotos[activePhotoSubIndex] || activeEntryPhotos[0]}
+                        alt={`Memory captured by ${activeEntry.name}`}
+                        className="max-h-[34dvh] sm:max-h-[42dvh] lg:max-h-[450px] w-auto max-w-full object-contain rounded-xl sm:rounded-2xl transition-opacity duration-200"
+                        decoding="async"
+                      />
 
                       {activeEntryPhotos.length > 1 && (
-                        <div className="flex items-center justify-center gap-1.5 pt-1.5 sm:pt-2.5">
-                          {activeEntryPhotos.map((_, idx) => (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => setActivePhotoSubIndex(idx)}
-                              aria-label={`View photo ${idx + 1}`}
-                              className={`h-1.5 rounded-full transition-all ${
-                                idx === activePhotoSubIndex
-                                  ? 'w-4 bg-champagne-600'
-                                  : 'w-1.5 bg-warm-300 hover:bg-warm-400'
-                              }`}
-                            />
-                          ))}
+                        <div className="absolute top-2 right-2 px-2 sm:px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-mono font-semibold">
+                          {activePhotoSubIndex + 1} / {activeEntryPhotos.length}
                         </div>
                       )}
-
-                      <div className="pt-1 sm:pt-2 text-center">
-                        <span className="font-serif italic text-[10px] sm:text-xs text-warm-500">
-                          {language === 'ms'
-                            ? 'Dirakam sewaktu majlis'
-                            : 'Captured at the celebration'}
-                        </span>
-                      </div>
                     </div>
+
+                    {activeEntryPhotos.length > 1 && (
+                      <div className="flex items-center justify-center gap-1.5 pt-2">
+                        {activeEntryPhotos.map((_, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActivePhotoSubIndex(idx)}
+                            aria-label={`View photo ${idx + 1}`}
+                            className={`h-1.5 rounded-full transition-all ${
+                              idx === activePhotoSubIndex
+                                ? 'w-4 bg-champagne-600'
+                                : 'w-1.5 bg-warm-300 hover:bg-warm-400'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="lg:col-span-4 hidden lg:flex flex-col items-center justify-center p-6 rounded-2xl bg-champagne-50/70 border border-champagne-200/60 text-center">
