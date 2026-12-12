@@ -428,7 +428,9 @@ export default function WallModePage() {
           <div>
             <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-champagne-100 flex items-center gap-2">
               <span>
-                {language === 'ms' ? 'Momen Indah Majlis' : 'Celebration Moments'}
+                {language === 'ms'
+                  ? 'Majlis Pertunangan Ismasari & Atif'
+                  : 'The Engagement of Ismasari & Atif'}
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
             </h1>
