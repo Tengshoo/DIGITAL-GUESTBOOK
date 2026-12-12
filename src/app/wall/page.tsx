@@ -442,6 +442,7 @@ export default function WallModePage() {
 
   const bgImage = getAssetPath(EVENT_CONFIG.images.background);
   const displayedTotal = Math.max(totalMemoriesCount, entries.length);
+  const activeMemoryNumber = Math.max(1, displayedTotal - currentIndex);
 
   return (
     <div
@@ -688,7 +689,9 @@ export default function WallModePage() {
               <div className="absolute -top-3 sm:-top-3.5 left-1/2 -translate-x-1/2 px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-champagne-600 text-white text-[10px] sm:text-[11px] font-sans font-semibold tracking-widest uppercase shadow-md flex items-center gap-1.5 border border-champagne-300 whitespace-nowrap">
                 <Sparkles className="w-3 h-3 text-champagne-200" />
                 <span>
-                  {language === 'ms' ? `Memori #${activeEntry.id}` : `Memory #${activeEntry.id}`}
+                  {language === 'ms'
+                    ? `Memori #${activeMemoryNumber}`
+                    : `Memory #${activeMemoryNumber}`}
                 </span>
               </div>
 

@@ -117,7 +117,14 @@ export default function AdminDashboardPage() {
     setTimeout(() => setActionMessage(null), 3500);
   };
 
+  // Per-event sequential entry numbering (oldest wish in this event = #1, newest = #total)
+  const entryNumberMap = new Map<number, number>();
+  entries.forEach((item, idx) => {
+    entryNumberMap.set(item.id, entries.length - idx);
+  });
+
   const toggleApproval = async (id: number, currentStatus: number) => {
+    const displayNum = entryNumberMap.get(id) ?? id;
     try {
       const newStatus = currentStatus === 1 ? 0 : 1;
       const res = await updateEntryApproval(id, newStatus, pin);
@@ -135,8 +142,8 @@ export default function AdminDashboardPage() {
       );
       showFlashMessage(
         language === 'ms'
-          ? `Entri #${id} kini ${newStatus === 1 ? 'Dipaparkan' : 'Disembunyikan'}`
-          : `Entry #${id} is now ${newStatus === 1 ? 'Approved' : 'Hidden'}`
+          ? `Entri #${displayNum} kini ${newStatus === 1 ? 'Dipaparkan' : 'Disembunyikan'}`
+          : `Entry #${displayNum} is now ${newStatus === 1 ? 'Approved' : 'Hidden'}`
       );
     } catch (err: unknown) {
       const msg =
@@ -150,10 +157,11 @@ export default function AdminDashboardPage() {
   };
 
   const handleDelete = async (id: number, name: string) => {
+    const displayNum = entryNumberMap.get(id) ?? id;
     const confirmDelete = window.confirm(
       language === 'ms'
-        ? `Adakah anda pasti mahu memadamkan ucapan daripada "${name}" (#${id})?`
-        : `Are you sure you want to delete the wish from "${name}" (#${id})?`
+        ? `Adakah anda pasti mahu memadamkan ucapan daripada "${name}" (#${displayNum})?`
+        : `Are you sure you want to delete the wish from "${name}" (#${displayNum})?`
     );
     if (!confirmDelete) return;
 
@@ -168,8 +176,8 @@ export default function AdminDashboardPage() {
       setEntries((prev) => prev.filter((e) => e.id !== id));
       showFlashMessage(
         language === 'ms'
-          ? `Entri #${id} daripada "${name}" berjaya dipadam.`
-          : `Entry #${id} from "${name}" has been deleted.`
+          ? `Entri #${displayNum} daripada "${name}" berjaya dipadam.`
+          : `Entry #${displayNum} from "${name}" has been deleted.`
       );
     } catch (err: unknown) {
       const msg =
@@ -203,9 +211,9 @@ export default function AdminDashboardPage() {
   };
 
   const exportAsCsv = () => {
-    const headers = ['ID', 'Name', 'Message', 'Approved', 'Has Photo', 'Has Audio', 'Created At'];
-    const rows = entries.map((e) => [
-      e.id,
+    const headers = ['No', 'Name', 'Message', 'Approved', 'Has Photo', 'Has Audio', 'Created At'];
+    const rows = entries.map((e, idx) => [
+      entries.length - idx,
       `"${sanitizeCsvCell(e.name)}"`,
       `"${sanitizeCsvCell(e.message)}"`,
       e.is_approved === 1 ? 'Yes' : 'No',
@@ -737,9 +745,9 @@ export default function AdminDashboardPage() {
                       entry.is_approved === 0 ? 'bg-warm-50/40 opacity-75' : ''
                     }`}
                   >
-                    {/* ID */}
+                    {/* Sequential Event Number */}
                     <td className="py-3.5 px-4 text-center font-mono text-warm-400">
-                      {entry.id}
+                      {entryNumberMap.get(entry.id) ?? '-'}
                     </td>
 
                     {/* Guest Name & Date */}
